@@ -18,3 +18,6 @@ report/maintained/
 # Intermediate fits rebuilt by the figure scripts; they carry the deposit in derived
 # form, and output/ holds everything the report reads.
 maintained/data/
+
+# Rendering README.qmd writes the report here too; the tracked copy is report/.
+/coppock_2014_report.pdf
