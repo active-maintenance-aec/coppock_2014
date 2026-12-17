@@ -27,7 +27,10 @@
 - [Figure verification](#figure-verification)
 - [R environment](#r-environment)
 
-**Archived at Zenodo:** [doi:10.5281/zenodo.24168292](https://doi.org/10.5281/zenodo.24168292). This DOI always resolves to the latest release of the maintained version.
+**Archived at Zenodo:**
+[doi:10.5281/zenodo.24168292](https://doi.org/10.5281/zenodo.24168292).
+This DOI always resolves to the latest release of the maintained
+version.
 
 *Drafted by Claude Opus 5 under the supervision of Alex Coppock.*
 
@@ -778,7 +781,7 @@ alt="Appendix Figure 5a as published: every p-value is 0 or 1." />
 |:----------|:-----------------------|
 | R version | 4.6.1                  |
 | Platform  | aarch64-apple-darwin23 |
-| Date run  | 2026-10-29             |
+| Date run  | 2026-12-16             |
 
 | Package | Version |
 |:--------|:--------|

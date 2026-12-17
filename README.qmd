@@ -8,6 +8,15 @@ format:
     toc: true
   pdf:
     output-file: coppock_2014_report.pdf
+    # Long file names in inline code have no break points, so they ran past the margin:
+    # allow a line break after every underscore, and let URLs break anywhere.
+    include-in-header:
+      text: |
+        \usepackage{xurl}
+        \let\oldunderscore\_
+        \renewcommand{\_}{\oldunderscore\allowbreak}
+        \setlength{\emergencystretch}{3em}
+        \tolerance=1000
     toc: true
     toc-depth: 2
     number-sections: true
@@ -426,7 +435,10 @@ gt |>
   ) |>
   latex_only(\(k) k |>
     kable_styling(latex_options = c("hold_position", "repeat_header"), font_size = 7) |>
-    column_spec(2, width = "5cm"))
+    column_spec(1, width = "2.4cm") |>
+    column_spec(2, width = "4.8cm") |>
+    column_spec(3:4, width = "1.6cm") |>
+    column_spec(5, width = "2.4cm"))
 ```
 
 # Maintained rewrite
@@ -487,6 +499,11 @@ tibble(
 
 ## Summary tables
 
+```{r tight_columns_on, results="asis"}
+# Appendix Table 1 has eight columns of interval strings; narrow the column gap for it alone.
+if (latex_out) cat("\\begingroup\\setlength{\\tabcolsep}{3pt}\n")
+```
+
 ```{r table_1_out}
 table_1 |>
   mutate(across(everything(), \(x) replace_na(as.character(x), ""))) |>
@@ -498,7 +515,13 @@ table_1 |>
     caption = "Appendix Table 1, constant effects models, as the maintained rewrite produces it. The uncorrected column is the analysis the article published; the column beside it is that same analysis on the ideal points the corrigendum used."
   ) |>
   latex_only(\(k) k |>
-    kable_styling(latex_options = c("hold_position", "scale_down"), font_size = 7))
+    kable_styling(latex_options = c("hold_position"), font_size = 6) |>
+    column_spec(1, width = "2.3cm") |>
+    column_spec(2:8, width = "1.6cm"))
+```
+
+```{r tight_columns_off, results="asis"}
+if (latex_out) cat("\\endgroup\n")
 ```
 
 ```{r table_2_out}
